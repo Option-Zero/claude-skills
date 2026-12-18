@@ -21,6 +21,13 @@ a mistake made on a real project.
   and every UI PR says which kit pieces it uses or adds. On one project the kit came on
   day four, after drift had set in: about 60 inconsistencies (hand-typed sizes, colours
   and button styles) and 22 cleanup commits followed.
+- **Draw a pattern sheet before the first screen.** A short design spike draws about 15
+  patterns (buttons, rows, sheets, menus, toasts, pills, empty states and the like), each
+  with a picture and one line on when to use it, over a blank app. What it starts from
+  (another project's kit, a library, or nothing) is decided in that spike, not assumed.
+  The sheet goes at the top of the design system and on /style. On one project the
+  patterns were settled after five pages were built, and about a third of the UI code was
+  rewritten.
 
 ## Before you design
 
@@ -36,13 +43,18 @@ a mistake made on a real project.
   got its colours and layout wrong, and designs drawn from the design system alone needed
   changes at build time, while designs drawn on captured markup built as drawn.
 - **Test the real extremes:** the longest real value (a name, a title) taken from the
-  data, phone (390 px) and desktop (1280 px), light and dark.
+  data, phone (390 px, and 360 px for the narrowest common Android phones) and desktop
+  (1280 px), light and dark. Menus, sheets and toasts must fit at 360.
 - **Ask whether to change it at all.** Answer "does the app already do this?" first. After
   two rounds of options, ask the person whether today's design is good enough before
   drawing a third. Seven rounds of layouts can end at nearly today's page.
 
 ## While you design
 
+- **Name the patterns a design uses** from the pattern sheet, in a "Patterns used" line on
+  the canvas and in the ask. A new pattern, or a change to one, is its own card that
+  updates every page using it, not a decision made inside one page's card. Patterns
+  decided inside page cards were the main source of rework on one project.
 - **Design from the library.** Draw with its pieces. When a design needs something new
   that's likely to be shared, add it to the library (and the style page) as part of the
   design, after checking whether an existing piece should change instead.
@@ -91,7 +103,8 @@ and designer code that blurs into dev's.
 
 ## The design system
 
-- **Keep the design system short:** rules and the reason for each, with examples on the
+- **Keep the design system short:** the pattern sheet first (history in an appendix),
+  then rules and the reason for each, with examples on the
   /style page. Trim it when it passes about 300 lines. At 1,572 lines, its rules weren't
   being applied.
 
