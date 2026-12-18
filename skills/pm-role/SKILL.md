@@ -27,6 +27,9 @@ a mistake made on a real project.
 - **Check the data before advising.** A read-only query beats an assumption. Advice built on
   a guessed number (how many people would get an email, say) can be badly wrong.
 - **Read the PR and where it deploys** before giving rollout or testing advice.
+- **Patterns get their own card.** When a spec for one page needs a new or changed
+  app-wide pattern (a menu, a sheet, how rows select), split it into its own card that
+  sweeps every page, and say so in the spec.
 
 ## Asking the person
 

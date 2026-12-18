@@ -132,6 +132,9 @@ answer with a click; otherwise ask in chat.
 Messy is normal. Notes can start as a jumble and only become a story by the end. Tidy
 the document before each checkpoint, not before every edit.
 
+For a **new app**, the first piece of proposed work is a pattern sheet (see
+`ui-designer-role`), before any screen. Decide in that piece what it starts from.
+
 ## Scale it to the problem
 
 The structure is light on purpose. A big spike might be a long doc with three rounds of
