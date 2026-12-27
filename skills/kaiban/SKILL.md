@@ -22,7 +22,8 @@ name (what `ListAgents` shows), and the person by `config.me`.
 - **`config/main`** (one doc): `title` (2–4 words), `lede` (one sentence on what the work is
   for and what done means), `me` (the person's name), `areas` (`{key: label}`, the parts of
   the system to-dos belong to), `prefix` and `nextT` (cards are named `<prefix>-<num>`; `nextT` is the next number), `stages` (see below), `nextD` and `nextA` (the next log
-  numbers), optional `archive` (`{label, href}` to an older log).
+  numbers), optional `needsFirst` (`true` puts Needs you above the Work board), optional
+  `archive` (`{label, href}` to an older log).
 - **`needs/<id>`**: something only the person can do.
   `title`, `kind` (`decision` · `action` · `blocker`), `body`, optional `steps` (strings),
   `links` (`[{label, href}]`), `options` (decisions: `[{key, label, detail, rec}]`, one
@@ -75,6 +76,9 @@ typical set:
 ```
 
 The page shows the Work board at the top, then Needs you, then Sessions and the log.
+Some people want their questions first: `needsFirst: true` in `config/main` puts Needs you
+above the Work board. It's the person's choice, so ask, and change it whenever they like;
+the page follows without a republish.
 Later and Done fold to their count and the newest three cards, with "Show all". A handed
 card that nobody has picked up says how long it has waited ("handed 40 min ago, not picked
 up").
@@ -86,6 +90,8 @@ up").
    the wrong names into every card and stage.
 2. `ListAgents` to learn the session names. Ask the person what to call them, for
    `config.me`, even when the account shows a name: it may not be the one they use.
+   Ask too which they want at the top, the Work board (the default) or Needs you
+   (`config.needsFirst: true`).
    Agree the project's two names: a long one for the board's title (Bookshop) and a
    short one of two to four letters (BK). The short one is `config.prefix`, so cards are
    BK-12, and lowercased it starts every session's name: `bk-orchestrator`, `bk-pm`,

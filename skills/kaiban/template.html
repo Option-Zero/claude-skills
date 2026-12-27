@@ -4,6 +4,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,600&display=swap">
 <style>
 /* Layout: one column. The work board first, then Needs you, then sessions, then the log.
+   With config.needsFirst, Needs you comes before the work board.
    Everything shown comes from the page's db; this file holds no project content. */
 :root{
   --bg:#f6f7f4; --surface:#fff; --fg:#1d2420; --muted:#5d6862; --line:#d5dbd6; --col:#eaede8;
@@ -340,6 +341,11 @@ function renderHeader() {
   const lede = document.getElementById("lede");
   lede.textContent = c.title ? (c.lede || "") : "Write a config/main document with a title, the person's name (me), areas and stages. The kaiban skill says how.";
   lede.hidden = !lede.textContent;
+  // Move the section only when the order is wrong: moving it drops the focus from a note being typed.
+  const work = document.getElementById("work"), needs = document.getElementById("needs-you");
+  const needsIsFirst = work.previousElementSibling === needs;
+  if (c.needsFirst && !needsIsFirst) work.before(needs);
+  if (!c.needsFirst && needsIsFirst) work.after(needs);
 }
 
 /* Needs you */
